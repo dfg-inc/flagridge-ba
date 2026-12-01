@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build Claude UI hosted plugin ZIPs (skills-only; shared MCP lives in Praxis Runtime .mcpb).
+ * Build Claude UI hosted plugin ZIPs (skills-only; shared MCP lives in Flagridge Runtime .mcpb).
  *
  *   node tools/scripts/pack-claude-plugins.mjs --version 0.1.0-alpha.31
  *
@@ -145,29 +145,29 @@ function collectZipEntries(dest) {
 function pluginReadme(plugin, version) {
   return `# ${plugin.title}
 
-Claude plugin for Praxis ${version}.
+Claude plugin for Flagridge ${version}.
 
 ## Install
 
-From the Praxis Marketplace (Claude Code, Claude Desktop Code, Cowork):
+From the Flagridge Marketplace (Claude Code, Claude Desktop Code, Cowork):
 
 \`\`\`
-claude plugin marketplace add dfg-inc/praxis-marketplace
-claude plugin install ${plugin.id}@praxis
+claude plugin marketplace add dfg-inc/flagridge-marketplace
+claude plugin install ${plugin.id}@flagridge
 \`\`\`
 
-(install \`praxis@praxis\` instead for all four roles). In the Claude UI: Customize -> Plugins -> Add marketplace -> \`dfg-inc/praxis-marketplace\`. The Praxis Runtime is installed with the plugin.
+(install \`flagridge@flagridge\` instead for all four roles). In the Claude UI: Customize -> Plugins -> Add marketplace -> \`dfg-inc/flagridge-marketplace\`. The Flagridge Runtime is installed with the plugin.
 
-This archive is an upload for Claude Desktop Chat, which has no plugin Runtime: install \`praxis-runtime.mcpb\` first, then upload this ZIP. The light ZIP carries a small hosted subset of the skills; the full ZIP (\`${plugin.id}-full.zip\` in a release) carries every skill and, for BA, the CLI under \`tools/\`.
+This archive is an upload for Claude Desktop Chat, which has no plugin Runtime: install \`flagridge-runtime.mcpb\` first, then upload this ZIP. The light ZIP carries a small hosted subset of the skills; the full ZIP (\`${plugin.id}-full.zip\` in a release) carries every skill and, for BA, the CLI under \`tools/\`.
 
 ## What it needs
 
-- the Praxis Runtime (one shared MCP server; it comes with the marketplace plugin, or as \`praxis-runtime.mcpb\` for Chat)
+- the Flagridge Runtime (one shared MCP server; it comes with the marketplace plugin, or as \`flagridge-runtime.mcpb\` for Chat)
 - access to the product repository
 
 Jira is not needed: local mode works without any account or token. Jira, Git hosting and similar integrations are optional and configured separately; never paste tokens into chat.
 
-Primary workflow: invoke a role skill and speak naturally. Tools come from the shared Praxis Runtime MCP, not from a per-plugin server. Where the repository or a local runtime is unavailable the tools return \`REPOSITORY_UNAVAILABLE\` or \`LOCAL_RUNTIME_UNAVAILABLE\` instead of pretending work ran.
+Primary workflow: invoke a role skill and speak naturally. Tools come from the shared Flagridge Runtime MCP, not from a per-plugin server. Where the repository or a local runtime is unavailable the tools return \`REPOSITORY_UNAVAILABLE\` or \`LOCAL_RUNTIME_UNAVAILABLE\` instead of pretending work ran.
 `;
 }
 
@@ -175,9 +175,9 @@ Primary workflow: invoke a role skill and speak naturally. Tools come from the s
 const FULL_EXTRA_DIRS = ["prompts", "rules", "templates"];
 
 /**
- * The plugin's session bootstrap ships as one self-contained .cjs: the source .mjs imports @praxis/plugin-sdk,
+ * The plugin's session bootstrap ships as one self-contained .cjs: the source .mjs imports @flagridge/plugin-sdk,
  * which an installed plugin does not have. Hosts that cannot execute it (Claude Desktop Chat) use the Runtime
- * tool praxis_session_start instead; this file is the CLI / Claude Code path.
+ * tool flagridge_session_start instead; this file is the CLI / Claude Code path.
  */
 function bundleSessionBootstrap(src, dest) {
   const entry = join(src, "tools", "session-bootstrap.mjs");
@@ -196,17 +196,17 @@ function bundleSessionBootstrap(src, dest) {
 }
 
 /**
- * The canon skills (approve-plan, prepare-wp, ba-lint, accept, one-pager ...) run ${CLAUDE_PLUGIN_ROOT}/bin/praxis-ba.cjs and
+ * The canon skills (approve-plan, prepare-wp, ba-lint, accept, one-pager ...) run ${CLAUDE_PLUGIN_ROOT}/bin/flagridge-ba.cjs and
  * tools/one-pager.mjs. The Desktop upload rules forbid a top-level bin/, so the full archive carries the same self-contained
  * CLI under tools/ and the staged skills point there. The step still needs a host that can run local commands (Claude Code,
  * Cowork); in Desktop Chat without a shell the skill reports it cannot run instead of pretending.
  */
 function bundleBaCli(src, dest) {
-  const cli = join(src, "canon-graph", "bin", "praxis-ba.mjs");
-  if (!existsSync(cli)) fail("BA full archive: canon-graph/bin/praxis-ba.mjs is missing, the canon skills would have no CLI");
+  const cli = join(src, "canon-graph", "bin", "flagridge-ba.mjs");
+  if (!existsSync(cli)) fail("BA full archive: canon-graph/bin/flagridge-ba.mjs is missing, the canon skills would have no CLI");
   esbuild.buildSync({
     entryPoints: [cli],
-    outfile: join(dest, "tools", "praxis-ba.bundle.mjs"),
+    outfile: join(dest, "tools", "flagridge-ba.bundle.mjs"),
     bundle: true,
     platform: "node",
     target: "node20",
@@ -215,8 +215,8 @@ function bundleBaCli(src, dest) {
     banner: { js: "import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);" },
   });
   writeFileSync(
-    join(dest, "tools", "praxis-ba.cjs"),
-    "#!/usr/bin/env node\n// Self-contained praxis-ba CLI (canon-graph bundled; no node_modules needed).\nimport(require('node:url').pathToFileURL(require('node:path').join(__dirname, 'praxis-ba.bundle.mjs')).href).catch((error) => {\n  console.error(error && error.stack ? error.stack : String(error));\n  process.exit(1);\n});\n",
+    join(dest, "tools", "flagridge-ba.cjs"),
+    "#!/usr/bin/env node\n// Self-contained flagridge-ba CLI (canon-graph bundled; no node_modules needed).\nimport(require('node:url').pathToFileURL(require('node:path').join(__dirname, 'flagridge-ba.bundle.mjs')).href).catch((error) => {\n  console.error(error && error.stack ? error.stack : String(error));\n  process.exit(1);\n});\n",
   );
   const onePager = join(src, "tools", "one-pager.mjs");
   if (existsSync(onePager)) {
@@ -236,7 +236,7 @@ function bundleBaCli(src, dest) {
     const file = join(skillsDir, name, "SKILL.md");
     if (!existsSync(file)) continue;
     const text = readFileSync(file, "utf8");
-    const next = text.split("${CLAUDE_PLUGIN_ROOT}/bin/praxis-ba.cjs").join("${CLAUDE_PLUGIN_ROOT}/tools/praxis-ba.cjs").split("bin/praxis-ba.cjs").join("tools/praxis-ba.cjs");
+    const next = text.split("${CLAUDE_PLUGIN_ROOT}/bin/flagridge-ba.cjs").join("${CLAUDE_PLUGIN_ROOT}/tools/flagridge-ba.cjs").split("bin/flagridge-ba.cjs").join("tools/flagridge-ba.cjs");
     if (next !== text) writeFileSync(file, next);
   }
 }
@@ -261,7 +261,7 @@ function stagePlugin(plugin, version, stagingRoot, { allSkills = false } = {}) {
     copyTreeFiltered(join(src, dir), join(dest, dir));
   }
   if (allSkills) bundleSessionBootstrap(src, dest);
-  if (allSkills && plugin.id === "praxis-ba") bundleBaCli(src, dest);
+  if (allSkills && plugin.id === "flagridge-ba") bundleBaCli(src, dest);
   const pluginJsonPath = join(dest, ".claude-plugin", "plugin.json");
   if (!existsSync(pluginJsonPath)) fail(`missing ${pluginJsonPath}`);
   const pluginJson = JSON.parse(readFileSync(pluginJsonPath, "utf8"));
@@ -331,7 +331,7 @@ export async function packClaudePlugins(version) {
 
 /** Runs the bootstrap from the unpacked archive, outside the repository, so a missing dependency fails the build. */
 function smokeRunPackagedBootstrap(zipBuf, id) {
-  const dir = mkdtempSync(join(tmpdir(), "praxis-zip-smoke-"));
+  const dir = mkdtempSync(join(tmpdir(), "flagridge-zip-smoke-"));
   try {
     extractZip(zipBuf, join(dir, "plugin"));
     const script = join(dir, "plugin", "tools", "session-bootstrap.cjs");

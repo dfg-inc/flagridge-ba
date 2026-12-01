@@ -10,7 +10,7 @@ related: []
 ---
 
 <!-- TEMPLATE (Task 17): `id`/`epic` above are FORMAT-VALID SENTINELS
-(E1-NFR1 / E1) — replace both with the id returned by `praxis-ba id next --scope nfr:E1` (minted+persisted; the hybrid direct-Write contract, not a `req add` call).
+(E1-NFR1 / E1) — replace both with the id returned by `flagridge-ba id next --scope nfr:E1` (minted+persisted; the hybrid direct-Write contract, not a `req add` call).
 `traces_to` must resolve to a `confirmed` CR before `wp prepare` will pass
 definition-of-ready (§8b) — NFRs are gated like FRs, not exempt. `verified_by`
 is the (typed) list of what proves the Goal below is met — a test suite id,

@@ -4,7 +4,7 @@ type: cr
 status: captured
 ---
 
-<!-- TEMPLATE: replace sentinel id via `praxis-ba id next --scope cr` (alias praxis-ba).
+<!-- TEMPLATE: replace sentinel id via `flagridge-ba id next --scope cr` (alias flagridge-ba).
 Optional frontmatter when known: `source`, `captured_at` (ISO), `entry_point`, `impacts`.
 Body MUST keep two sections separate (WBS 1.1):
   ## Verbatim — client's words without edits

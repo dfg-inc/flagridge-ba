@@ -266,10 +266,10 @@ describe('canon-path scoping — no `.ba/config.yaml` (default project surface)'
     })
     seedFr(repo, 'E1-FR1', 'E1')
     // Deliberately malformed frontmatter — the exact class of defect that
-    // external alpha acceptance hit under node_modules/@praxis/architect.
+    // external alpha acceptance hit under node_modules/@flagridge/architect.
     seedRaw(
       repo,
-      join('node_modules', '@praxis', 'architect', 'skills', 'nfr-budget', 'SKILL.md'),
+      join('node_modules', '@flagridge', 'architect', 'skills', 'nfr-budget', 'SKILL.md'),
       '---\nname: nfr-budget\ndescription: Define an NFR budget: metric, limit, how and when it is verified (WBS 4.10).\n---\n\n# Broken\n',
     )
     seedRaw(repo, join('dist', 'notes.md'), '---\ntitle: not canon\n---\n\nGenerated.\n')

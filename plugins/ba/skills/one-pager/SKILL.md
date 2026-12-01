@@ -18,7 +18,7 @@ node ${CLAUDE_PLUGIN_ROOT}/tools/one-pager.mjs --repo <canon-dir> --id <FR-id> [
 Equivalent CLI (same live-FR resolver):
 
 ```bash
-praxis-ba one-pager --repo <canon-dir> --id <FR-id> [--out path]
+flagridge-ba one-pager --repo <canon-dir> --id <FR-id> [--out path]
 ```
 
 ## Done when

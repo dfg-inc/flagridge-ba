@@ -3,16 +3,16 @@ import { fileURLToPath } from 'node:url';
 
 // `product/` is intentionally NOT a pnpm-workspace member (see root
 // pnpm-workspace.yaml) — its real VitePress build resolves
-// `@praxis-ba/canon-graph` via a Vite `resolve.alias` in Plan 2 (design spec
+// `@flagridge-ba/canon-graph` via a Vite `resolve.alias` in Plan 2 (design spec
 // §13). Task 14 (VitePress data loaders) tests the loader files' pure core
 // functions from THIS package's vitest run, importing them by relative path
 // — so the same alias is set up here, scoped to this package only, purely so
-// `product/.vitepress/loaders/*.data.ts`'s `@praxis-ba/canon-graph` import
+// `product/.vitepress/loaders/*.data.ts`'s `@flagridge-ba/canon-graph` import
 // resolves under test. This does not touch product/'s own config/build.
 export default defineConfig({
   resolve: {
     alias: {
-      '@praxis-ba/canon-graph': fileURLToPath(new URL('./src/index.ts', import.meta.url)),
+      '@flagridge-ba/canon-graph': fileURLToPath(new URL('./src/index.ts', import.meta.url)),
     },
   },
   test: {

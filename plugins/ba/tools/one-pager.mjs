@@ -3,7 +3,7 @@
  * one-pager builder (WBS 1.14).
  * Usage: node plugins/ba/tools/one-pager.mjs --repo <canon-dir> --id <FR-id> [--out <path>]
  *
- * Thin wrapper: live-FR resolution lives in canon-graph (`praxis-ba one-pager`).
+ * Thin wrapper: live-FR resolution lives in canon-graph (`flagridge-ba one-pager`).
  */
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -27,11 +27,11 @@ if (!repo || !id) {
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-const packedCli = join(here, "../bin/praxis-ba.cjs");
-const workspaceCli = join(here, "../canon-graph/bin/praxis-ba.mjs");
+const packedCli = join(here, "../bin/flagridge-ba.cjs");
+const workspaceCli = join(here, "../canon-graph/bin/flagridge-ba.mjs");
 const cli = existsSync(packedCli) ? packedCli : workspaceCli;
 if (!existsSync(cli)) {
-  console.error(`FAIL: praxis-ba CLI not found at ${packedCli} or ${workspaceCli}`);
+  console.error(`FAIL: flagridge-ba CLI not found at ${packedCli} or ${workspaceCli}`);
   process.exit(1);
 }
 

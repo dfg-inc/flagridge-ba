@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ---- bin/praxis-ba.mjs: the thin CLI entrypoint (design spec §4.2) ----
+// ---- bin/flagridge-ba.mjs: the thin CLI entrypoint (design spec §4.2) ----
 //
 // Zero flow/judgment lives here — every verb's logic is in `../src/cli.ts`'s
 // `runCli`. This file's only job is: read argv, call `runCli`, print the
@@ -12,7 +12,7 @@
 // `--experimental-strip-types` (which does NOT rewrite `.js` -> `.ts`, so
 // running this file straight against `src/` throws `ERR_MODULE_NOT_FOUND`
 // looking for a `src/ac.js` that never exists). `pnpm --filter
-// @praxis-ba/canon-graph build` (`tsc -p tsconfig.build.json`, `module`/
+// @flagridge-ba/canon-graph build` (`tsc -p tsconfig.build.json`, `module`/
 // `moduleResolution: nodenext` so those `.js` specifiers resolve correctly)
 // must run before this file works — `test/bin.test.ts` builds `dist/` itself
 // and spawns this exact file as a regression guard so a broken build/bin

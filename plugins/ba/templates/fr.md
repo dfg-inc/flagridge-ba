@@ -11,7 +11,7 @@ related: []
 ---
 
 <!-- TEMPLATE (Task 17): `id`/`epic` above are FORMAT-VALID SENTINELS
-(E1-FR1 / E1) — replace both with the id returned by `praxis-ba id next --scope fr:E1`
+(E1-FR1 / E1) — replace both with the id returned by `flagridge-ba id next --scope fr:E1`
 (never hand-mint an id; `allocateId` is the single writer, design §10, minted+persisted via `id next` under the hybrid direct-Write contract).
 `traces_to` must resolve to a `confirmed` CR before `wp prepare` will pass
 definition-of-ready (§8b) — fill it in as soon as the CR is known, e.g.

@@ -8,5 +8,5 @@ node ${CLAUDE_PLUGIN_ROOT}/tools/session-bootstrap.mjs
 ```
 
 Equivalent skill: `session-start`. Role `ba`, stage `research`. Uses shared
-`@praxis/plugin-sdk.bootstrapSession()` (bundled into `session-bootstrap.cjs` in
+`@flagridge/plugin-sdk.bootstrapSession()` (bundled into `session-bootstrap.cjs` in
 release artifacts). Does not invent a Knowledge path when `knowledge.path` is unset.

@@ -193,7 +193,7 @@ describe('semantic lint via validate (Node, no Python)', () => {
     seedMinimal(repo)
     write(
       repo,
-      'node_modules/@praxis/architect/skills/nfr-budget/SKILL.md',
+      'node_modules/@flagridge/architect/skills/nfr-budget/SKILL.md',
       `---\nname: poison\n---\n\n[NEEDS CLARIFICATION: should not be scanned]\n`,
     )
     const result = await runCli(['validate', '--json'], { repo })

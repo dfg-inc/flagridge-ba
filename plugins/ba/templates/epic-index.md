@@ -6,7 +6,7 @@ status: active
 ---
 
 <!-- TEMPLATE (Task 17): `id` above is a FORMAT-VALID SENTINEL (E1) —
-replace it with the id returned by `praxis-ba id next --scope epic`
+replace it with the id returned by `flagridge-ba id next --scope epic`
 (minted+persisted; the hybrid direct-Write contract, not an `epic add`
 call); this file is
 that epic's `epics/E{n}-slug/index.md`. `title` is free text — replace

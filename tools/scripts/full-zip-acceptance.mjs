@@ -14,14 +14,14 @@ import { extractZip } from "./claude-zip.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const version = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
-const out = join(mkdtempSync(join(tmpdir(), "praxis-fullzip-")), "praxis-ba.zip");
-const packed = spawnSync(process.execPath, [join(root, "tools/scripts/pack-claude-plugins.mjs"), "--version", version, "--full", "praxis-ba", "--out", out], { cwd: root, encoding: "utf8" });
+const out = join(mkdtempSync(join(tmpdir(), "flagridge-fullzip-")), "flagridge-ba.zip");
+const packed = spawnSync(process.execPath, [join(root, "tools/scripts/pack-claude-plugins.mjs"), "--version", version, "--full", "flagridge-ba", "--out", out], { cwd: root, encoding: "utf8" });
 const fail = (m) => {
   console.error(`FAIL full-zip: ${m}`);
   process.exit(1);
 };
 if (packed.status !== 0) fail(`pack: ${packed.stderr || packed.stdout}`);
-const dir = mkdtempSync(join(tmpdir(), "praxis-fullzip-x-"));
+const dir = mkdtempSync(join(tmpdir(), "flagridge-fullzip-x-"));
 extractZip(readFileSync(out), dir);
 const proven = [];
 const skills = readdirSync(join(dir, "skills"));
@@ -33,7 +33,7 @@ for (const s of skills) {
   const file = join(dir, "skills", s, "SKILL.md");
   if (!existsSync(file)) fail(`skills/${s}/SKILL.md missing`);
   const text = readFileSync(file, "utf8");
-  if (/bin\/praxis-ba\.cjs|\.claude\/plugins\/praxis-ba/.test(text)) fail(`skill ${s} still mentions a path that is not in the archive (bin/praxis-ba.cjs or .claude/plugins/praxis-ba)`);
+  if (/bin\/flagridge-ba\.cjs|\.claude\/plugins\/flagridge-ba/.test(text)) fail(`skill ${s} still mentions a path that is not in the archive (bin/flagridge-ba.cjs or .claude/plugins/flagridge-ba)`);
   for (const m of text.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([A-Za-z0-9_./-]+)/g)) {
     const rel = m[1].replace(/[.,;:)]+$/, "");
     if (/^bin\//.test(rel)) fail(`skill ${s} still points at ${rel}`);
@@ -42,14 +42,14 @@ for (const s of skills) {
   }
 }
 proven.push(`${refs} \${CLAUDE_PLUGIN_ROOT} references in skills all resolve inside the archive`);
-const bare = mkdtempSync(join(tmpdir(), "praxis-fullzip-run-"));
-const cli = join(dir, "tools/praxis-ba.cjs");
+const bare = mkdtempSync(join(tmpdir(), "flagridge-fullzip-run-"));
+const cli = join(dir, "tools/flagridge-ba.cjs");
 const baRun = (args) => spawnSync(process.execPath, [cli, ...args, "--repo", bare], { cwd: bare, env: { PATH: process.env.PATH }, encoding: "utf8" });
 const noCanon = baRun(["status"]);
-if (noCanon.status !== 1 || !/no canon here: run praxis-ba init/.test(noCanon.stdout)) fail(`status in a directory without a canon must say 'no canon here: run praxis-ba init': ${(noCanon.stderr || noCanon.stdout).slice(0, 300)}`);
+if (noCanon.status !== 1 || !/no canon here: run flagridge-ba init/.test(noCanon.stdout)) fail(`status in a directory without a canon must say 'no canon here: run flagridge-ba init': ${(noCanon.stderr || noCanon.stdout).slice(0, 300)}`);
 const init = baRun(["init"]);
 if (!/VERIFY-OK/.test(init.stdout) || !existsSync(join(bare, ".ba", "counters.yaml"))) fail(`ba-init: the packaged CLI cannot init from the unpacked archive: ${(init.stderr || init.stdout).slice(0, 300)}`);
 const run = baRun(["status"]);
 if (!/VERIFY-OK/.test(run.stdout)) fail(`the packaged CLI does not run from the unpacked archive: ${(run.stderr || run.stdout).slice(0, 300)}`);
-proven.push("tools/praxis-ba.cjs runs from the unpacked archive with no node_modules: init creates the canon, then status is VERIFY-OK; without init it says 'no canon here'");
+proven.push("tools/flagridge-ba.cjs runs from the unpacked archive with no node_modules: init creates the canon, then status is VERIFY-OK; without init it says 'no canon here'");
 console.log(`PASS full-zip (${proven.length} checks)\n${proven.map((p) => `  ok ${p}`).join("\n")}`);

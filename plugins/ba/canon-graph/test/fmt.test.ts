@@ -1,4 +1,4 @@
-// ---- fmt.test.ts: `formatText`/`formatFile` (library) + `praxis-ba fmt` (CLI)
+// ---- fmt.test.ts: `formatText`/`formatFile` (library) + `flagridge-ba fmt` (CLI)
 // — the hybrid write-path's canonicalizer (Task 16). `formatText` is
 // nothing but `emitPage(type, parsePage(raw,type).frontmatter,
 // parsePage(raw,type).body)` (parse.ts's/serialize.ts's own primitives),
@@ -202,7 +202,7 @@ describe('formatFile — read, canonicalize, atomic-write-back only if bytes dif
   })
 })
 
-describe('CLI `praxis-ba fmt`', () => {
+describe('CLI `flagridge-ba fmt`', () => {
   it('--check on a drifted file exits 2 (advisory) and writes NOTHING', async () => {
     const repo = makeRepo()
     const path = seedRaw(repo, 'epics/E1-x/E1-FR1.md', MESSY_FR)

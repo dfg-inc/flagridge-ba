@@ -1,4 +1,4 @@
-# Praxis BA — user prompts
+# Flagridge BA — user prompts
 
 Claude UI / Cowork. You do not need Make or CLI syntax.
 

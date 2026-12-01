@@ -6,7 +6,7 @@
  *   node <plugin>/tools/emit-architect-handoff.mjs \
  *     --repo <canon-root> --wp <WP-ID> [--out <path>]
  *
- * Prefer automatic emission via `praxis-ba wp approve-plan` (same payload).
+ * Prefer automatic emission via `flagridge-ba wp approve-plan` (same payload).
  * This script remains for re-emit / CI without re-approving.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";

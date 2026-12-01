@@ -10,7 +10,7 @@ The goals layer (WBS 1.11 / 1.16) sits between confirmed vision and shaped requi
 ## When to use
 
 - After `confirm-vision`, before or while running `shape-requirement`.
-- When `praxis-ba status` reports `missing:requirement-without-goal` or `missing:goal-without-requirements`.
+- When `flagridge-ba status` reports `missing:requirement-without-goal` or `missing:goal-without-requirements`.
 - Before handing a slice to `prepare-wp` if the product expects goal coverage.
 
 ## What happens
@@ -19,10 +19,10 @@ The goals layer (WBS 1.11 / 1.16) sits between confirmed vision and shaped requi
 2. On each FR/NFR/BR that advances the goal, set `goal_ids: [G{n}]` (array; may list more than one). Prefer editing via `shape-requirement` / `req edit` so baselined pages bump correctly.
 3. Run:
    ```
-   praxis-ba goals status --repo <canon-dir>
+   flagridge-ba goals status --repo <canon-dir>
    ```
-   (alias: `praxis-ba check-goals --repo <canon-dir>`). Advisory exit 2 lists requirements without goals and goals with zero requirements.
-4. `praxis-ba fmt` + `praxis-ba validate --check` after any write.
+   (alias: `flagridge-ba check-goals --repo <canon-dir>`). Advisory exit 2 lists requirements without goals and goals with zero requirements.
+4. `flagridge-ba fmt` + `flagridge-ba validate --check` after any write.
 
 ## Done when
 

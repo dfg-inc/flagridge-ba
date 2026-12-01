@@ -1,4 +1,4 @@
-// ---- init.ts: `praxis-ba init` — creates the canon root of a NEW project.
+// ---- init.ts: `flagridge-ba init` — creates the canon root of a NEW project.
 //
 // The engine (ids.ts, writer.ts, fs.ts) assumes `.ba/` already exists: `id
 // next` fails on `.ba/.lock`, `validate` has no counters ledger to read. A
@@ -72,7 +72,7 @@ function emptyCounters() {
 }
 
 const VISION_BODY = `<!-- Draft vision. Replace this body with the product vision. Leave \`status: draft\`
-in the frontmatter: only a human running \`praxis-ba vision confirm\` may set
+in the frontmatter: only a human running \`flagridge-ba vision confirm\` may set
 \`status: confirmed\`. No work package can become ready while the vision is a draft. -->
 
 State, in one or two paragraphs, what this product is for and the outcome
@@ -129,7 +129,7 @@ function writeNew(abs: string, content: string): void {
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err
   }
-  const tmp = `${abs}.praxis-tmp-${process.pid}`
+  const tmp = `${abs}.flagridge-tmp-${process.pid}`
   writeFileSync(tmp, content, { encoding: 'utf8', flag: 'wx' })
   try {
     renameSync(tmp, abs)
@@ -278,7 +278,7 @@ export async function initCanon(repoInput: string, options: InitOptions = {}): P
   }
 
   const next = [
-    'Edit vision.md, then confirm it with a human decision: skill confirm-vision (praxis-ba vision confirm)',
+    'Edit vision.md, then confirm it with a human decision: skill confirm-vision (flagridge-ba vision confirm)',
     'Optional: skill ba-scaffold lays out the project documentation layer (project.md, glossary, inputs/, shared/); init does not create it',
     'Then capture the first change request: skill capture-cr',
   ]

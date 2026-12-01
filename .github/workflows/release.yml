@@ -1,4 +1,4 @@
-name: Praxis BA Release
+name: Flagridge BA Release
 
 on:
   push:
@@ -30,18 +30,18 @@ jobs:
       - run: npm run pack:full-zip
       - run: npm run accept:full-zip
       - name: Name the full archive
-        run: cp dist/claude-plugins-full/praxis-ba.zip dist/praxis-ba-full.zip
+        run: cp dist/claude-plugins-full/flagridge-ba.zip dist/flagridge-ba-full.zip
       - name: Write release-meta.json
         env:
-          PRAXIS_RELEASE_ARTIFACT_NAME: praxis-ba.zip
-          PRAXIS_RELEASE_SEARCH_ROOT: dist/claude-plugins
-          PRAXIS_RELEASE_PACKAGE_NAME: praxis-ba
-          PRAXIS_RELEASE_KIND: zip
+          FLAGRIDGE_RELEASE_ARTIFACT_NAME: flagridge-ba.zip
+          FLAGRIDGE_RELEASE_SEARCH_ROOT: dist/claude-plugins
+          FLAGRIDGE_RELEASE_PACKAGE_NAME: flagridge-ba
+          FLAGRIDGE_RELEASE_KIND: zip
         run: node tools/scripts/write-release-meta.mjs
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/claude-plugins/**/praxis-ba.zip
-            dist/praxis-ba-full.zip
+            dist/claude-plugins/**/flagridge-ba.zip
+            dist/flagridge-ba-full.zip
             dist/release-meta.json
           generate_release_notes: true

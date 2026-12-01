@@ -2,8 +2,8 @@
 /**
  * A user with an empty project directory and ONLY the installed plugin can start the BA canon (no source checkout, no
  * node_modules). The flow is run twice, against each packaged CLI:
- *   - the Marketplace-style plugin tree (bin/praxis-ba.cjs), staged by the same mechanism the release uses;
- *   - the full Desktop ZIP, packed and unpacked (tools/praxis-ba.cjs).
+ *   - the Marketplace-style plugin tree (bin/flagridge-ba.cjs), staged by the same mechanism the release uses;
+ *   - the full Desktop ZIP, packed and unpacked (tools/flagridge-ba.cjs).
  * From an empty temp dir: init --dry-run (writes nothing), init, init again (creates nothing), status, id next --scope cr,
  * epic add, validate, and a directory without a canon gives the actionable error.
  *   node tools/scripts/ba-init-acceptance.mjs
@@ -22,22 +22,22 @@ const fail = (m) => {
   console.error(`FAIL ba-init: ${m}`);
   process.exit(1);
 };
-const scratch = mkdtempSync(join(tmpdir(), "praxis-ba-init-"));
+const scratch = mkdtempSync(join(tmpdir(), "flagridge-ba-init-"));
 const proven = [];
 
 // ---- stage the two packaged artifacts ----
 const mirror = join(scratch, "mirror");
 buildAllPluginArtifacts(mirror);
 const pluginTree = join(mirror, "plugins/ba");
-const zip = join(scratch, "praxis-ba.zip");
-const packed = spawnSync(process.execPath, [join(root, "tools/scripts/pack-claude-plugins.mjs"), "--version", version, "--full", "praxis-ba", "--out", zip], { cwd: root, encoding: "utf8" });
+const zip = join(scratch, "flagridge-ba.zip");
+const packed = spawnSync(process.execPath, [join(root, "tools/scripts/pack-claude-plugins.mjs"), "--version", version, "--full", "flagridge-ba", "--out", zip], { cwd: root, encoding: "utf8" });
 if (packed.status !== 0) fail(`pack full zip: ${packed.stderr || packed.stdout}`);
 const unpacked = join(scratch, "full-zip");
 extractZip(readFileSync(zip), unpacked);
 
 const targets = [
-  { label: "Marketplace plugin tree", cli: join(pluginTree, "bin/praxis-ba.cjs"), skillsDir: join(pluginTree, "skills"), cliRef: "${CLAUDE_PLUGIN_ROOT}/bin/praxis-ba.cjs" },
-  { label: "full Desktop ZIP", cli: join(unpacked, "tools/praxis-ba.cjs"), skillsDir: join(unpacked, "skills"), cliRef: "${CLAUDE_PLUGIN_ROOT}/tools/praxis-ba.cjs" },
+  { label: "Marketplace plugin tree", cli: join(pluginTree, "bin/flagridge-ba.cjs"), skillsDir: join(pluginTree, "skills"), cliRef: "${CLAUDE_PLUGIN_ROOT}/bin/flagridge-ba.cjs" },
+  { label: "full Desktop ZIP", cli: join(unpacked, "tools/flagridge-ba.cjs"), skillsDir: join(unpacked, "skills"), cliRef: "${CLAUDE_PLUGIN_ROOT}/tools/flagridge-ba.cjs" },
 ];
 
 function ba(cli, args, cwd) {
@@ -64,14 +64,14 @@ for (const t of targets) {
   const skillFile = join(t.skillsDir, "ba-init/SKILL.md");
   if (!existsSync(skillFile)) fail(at("skills/ba-init/SKILL.md is missing"));
   const skill = readFileSync(skillFile, "utf8");
-  if (!skill.includes("If `praxis_doctor` is not available: stop with `PRAXIS_RUNTIME_UNAVAILABLE`.")) fail(at("ba-init lacks the hosted runtime line"));
+  if (!skill.includes("If `flagridge_doctor` is not available: stop with `FLAGRIDGE_RUNTIME_UNAVAILABLE`.")) fail(at("ba-init lacks the hosted runtime line"));
   if (!skill.includes(t.cliRef)) fail(at(`ba-init does not reference ${t.cliRef}`));
   if (!/init --repo \. --dry-run/.test(skill)) fail(at("ba-init does not start with a dry run"));
 
   const repo = mkdtempSync(join(scratch, "project-"));
 
   const none = ba(t.cli, ["status", "--repo", repo], repo);
-  if (none.code !== 1 || !/^no canon here: run praxis-ba init --repo /.test(none.json.checks[0].reason) || /ENOENT|at \w+ \(/.test(none.stderr + none.json.checks[0].reason)) fail(at(`a directory without a canon gives no actionable error: ${JSON.stringify(none.json)}`));
+  if (none.code !== 1 || !/^no canon here: run flagridge-ba init --repo /.test(none.json.checks[0].reason) || /ENOENT|at \w+ \(/.test(none.stderr + none.json.checks[0].reason)) fail(at(`a directory without a canon gives no actionable error: ${JSON.stringify(none.json)}`));
   if (listTree(repo).length) fail(at("a failing status wrote files"));
 
   const dry = ba(t.cli, ["init", "--repo", repo, "--dry-run", "--epic", "First epic"], repo);

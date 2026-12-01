@@ -1,14 +1,14 @@
 {
-  "name": "praxis",
+  "name": "flagridge",
   "owner": {
     "name": "dfuture-co"
   },
-  "description": "Praxis Phase 1 marketplace catalog entry for praxis-ba (also distributed from monorepo apps/marketplace-site).",
+  "description": "Flagridge Phase 1 marketplace catalog entry for flagridge-ba (also distributed from monorepo apps/marketplace-site).",
   "plugins": [
     {
-      "name": "praxis-ba",
+      "name": "flagridge-ba",
       "source": "./",
-      "description": "Praxis BA plugin — md-first requirements canon with canon-graph CLI.",
+      "description": "Flagridge BA plugin — md-first requirements canon with canon-graph CLI.",
       "version": "0.1.0-alpha.49.3"
     }
   ]

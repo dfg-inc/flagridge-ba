@@ -10,7 +10,7 @@ Read-only разведка кода: находит и перечисляет о
 **Как запускать (детерминированный сканер — предпочтительно).**
 
 ```
-praxis-ba code-surface-scan --repo <canon-or-product> --root <code-root> [--anchors file,dir] [--incremental] [--accept-scan] [--canon <canon-dir>] [--json]
+flagridge-ba code-surface-scan --repo <canon-or-product> --root <code-root> [--anchors file,dir] [--incremental] [--accept-scan] [--canon <canon-dir>] [--json]
 ```
 
 Сканер без сети/LLM перечисляет Express/Node роуты и DOM/React-действия с якорями `файл:строка`. `--incremental` + `--accept-scan` держат fingerprints в `.ba/code-surface-state.json`. Неизвестный якорь → `⚠️ якорь … не найден`. Не интерпретирует смысл.

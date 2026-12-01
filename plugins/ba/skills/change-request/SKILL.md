@@ -5,13 +5,13 @@ description: "Handle a change to an application that already exists: a new featu
 
 # Change request
 
-If `praxis_doctor` is not available: stop with `PRAXIS_RUNTIME_UNAVAILABLE`.
+If `flagridge_doctor` is not available: stop with `FLAGRIDGE_RUNTIME_UNAVAILABLE`.
 
 Work item kind: `change`, `extension`, `fix` or `technical` (`set-work-item-kind`).
 
 ## Flow
 
-1. Register the repositories the change touches (`register-repository`, any number, any role) and inspect each with `praxis_repository_inspect`. Read the existing code that implements the behaviour being changed.
+1. Register the repositories the change touches (`register-repository`, any number, any role) and inspect each with `flagridge_repository_inspect`. Read the existing code that implements the behaviour being changed.
 2. Record what exists today with `record-impact`: the baseline (what behaves how, with evidence: repository, file, symbol), the affected areas (repository, path, change, risk) and the regression checks that must keep passing.
 3. Write requirements as changes to that behaviour: what stays, what changes, what is new. Reference the baseline behaviours.
 4. Continue the normal flow: requirements review, prototype (of the changed screens), story plan, stories. The prototype gate needs the impact record.

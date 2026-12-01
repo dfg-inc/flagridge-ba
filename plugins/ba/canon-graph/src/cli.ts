@@ -1,8 +1,8 @@
-// ---- cli.ts: the thin dispatch behind `bin/praxis-ba.mjs` (design spec §4.2,
+// ---- cli.ts: the thin dispatch behind `bin/flagridge-ba.mjs` (design spec §4.2,
 // §11) — a real arg parser (node:util's `parseArgs`, not v1's naive
 // splitter), a `switch` on `cmd (+sub)`, and a `validate` aggregator.
 //
-// **Testability seam:** `bin/praxis-ba.mjs` is a few-line wrapper around the one
+// **Testability seam:** `bin/flagridge-ba.mjs` is a few-line wrapper around the one
 // export here, `runCli(argv, opts)` — every test in `test/cli.test.ts` calls
 // this function directly (no spawned process), per the task brief.
 //
@@ -155,10 +155,10 @@ export async function runCli(argv: readonly string[], opts: { repo?: string } = 
     })
 
     const repo = opts.repo ?? asString(values.repo)
-    if (!repo) throw new Error('praxis-ba: --repo <dir> is required')
+    if (!repo) throw new Error('flagridge-ba: --repo <dir> is required')
 
     const cmd = positionals[0]
-    if (!cmd) throw new Error('praxis-ba: no command given')
+    if (!cmd) throw new Error('flagridge-ba: no command given')
     const sub = positionals[1]
     const verb = TWO_WORD_COMMANDS.has(cmd) && sub ? `${cmd} ${sub}` : cmd
 
@@ -276,7 +276,7 @@ function gitHeadCommit(repo: string): string {
     return execSync('git rev-parse HEAD', { cwd: repo, encoding: 'utf8' }).trim()
   } catch {
     throw new Error(
-      'praxis-ba accept: --head-commit was not given and `git rev-parse HEAD` failed under --repo; pass --head-commit explicitly'
+      'flagridge-ba accept: --head-commit was not given and `git rev-parse HEAD` failed under --repo; pass --head-commit explicitly'
     )
   }
 }
@@ -327,7 +327,7 @@ function bugPath(repo: string, id: string): string {
 function setWpFrontmatter(repo: string, wpId: string, patch: Record<string, unknown>): { path: string } {
   const path = wpPath(repo, wpId)
   const parsed = parseFile(path, 'wp')
-  if ('error' in parsed) throw new Error(`praxis-ba: cannot read WP ${wpId} at ${path}: ${parsed.error}`)
+  if ('error' in parsed) throw new Error(`flagridge-ba: cannot read WP ${wpId} at ${path}: ${parsed.error}`)
   const fm = parsed.frontmatter as Record<string, unknown>
   const nextFm = { ...fm, ...patch }
   atomicWrite(path, emitPage('wp', nextFm as unknown as FrontmatterFor<'wp'>, parsed.body))
@@ -363,7 +363,7 @@ function resolveLinkRoot(repo: string): string {
 // dispatch
 // ==========================================================================
 
-/** Verbs that read or mutate a canon and therefore need an initialized canon root (`praxis-ba init`). */
+/** Verbs that read or mutate a canon and therefore need an initialized canon root (`flagridge-ba init`). */
 const NEEDS_CANON: ReadonlySet<string> = new Set([
   'vision confirm',
   'cr confirm',
@@ -393,7 +393,7 @@ const READ_ONLY_VERBS: ReadonlySet<string> = new Set(['status', 'goals status', 
 function assertCanonRoot(repo: string, verb = ''): void {
   // a canon made before `init` existed has no .ba/counters.yaml; its read-only verbs keep working
   if (READ_ONLY_VERBS.has(verb) && (existsSync(join(repo, 'vision.md')) || existsSync(join(repo, 'epics')))) return
-  const hint = `run praxis-ba init --repo ${repo}`
+  const hint = `run flagridge-ba init --repo ${repo}`
   let baIsDir = false
   try {
     baIsDir = statSync(join(repo, '.ba')).isDirectory()
@@ -560,7 +560,7 @@ async function dispatch(verb: string, repo: string, values: FlagValues, position
               {
                 name: 'pre-approve-validate',
                 ok: false,
-                reason: 'wp approve-plan blocked: praxis-ba validate must PASS before plan-approved',
+                reason: 'wp approve-plan blocked: flagridge-ba validate must PASS before plan-approved',
               },
               ...validation.json.checks,
             ],
@@ -758,10 +758,10 @@ async function dispatch(verb: string, repo: string, values: FlagValues, position
     case 'baseline':
       // Deliberate omission (design spec §4.2): the only code path that ever
       // writes a `baselines/BL-.../` dir is the `accept` handler.
-      throw new Error("praxis-ba: there is no standalone 'baseline' verb — only 'accept' writes baselines")
+      throw new Error("flagridge-ba: there is no standalone 'baseline' verb — only 'accept' writes baselines")
 
     default:
-      throw new Error(`praxis-ba: unknown command '${verb}'`)
+      throw new Error(`flagridge-ba: unknown command '${verb}'`)
   }
 }
 
@@ -999,7 +999,7 @@ function renderView(repo: string, what: string | undefined): CliResult {
   }
   // Never writes canon (design spec §4.2) — the rendered text rides in the
   // one check's `reason` so every verb keeps the same `{verdict,checks}`
-  // envelope (file header); `bin/praxis-ba.mjs` prints it raw in non-`--json`
+  // envelope (file header); `bin/flagridge-ba.mjs` prints it raw in non-`--json`
   // mode.
   return ok(view, text)
 }

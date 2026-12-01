@@ -1,5 +1,5 @@
 // ---- skills.test.ts: structural test for Task 18's 9 SKILL.md files under
-// `.claude/plugins/praxis-ba/skills/` — the flow/judgment layer over the
+// `.claude/plugins/flagridge-ba/skills/` — the flow/judgment layer over the
 // Task 12 CLI (`cli.ts`) + Task 17 templates, written under the HYBRID
 // write-path contract (owner decision, 2026-07-14, progress.md): skills
 // author canon md DIRECTLY (`Write`) from a template after `id next`, then
@@ -13,7 +13,7 @@
 // following the same posture in Task 8 (CR/FR/NFR/BR authoring too). All
 // three live in `REMOVED_VERBS` below (not `RETIRED_VERBS` — they are no
 // longer real dispatch verbs at all, so a SKILL.md could never legitimately
-// mention them as an `praxis-ba <verb>` command).
+// mention them as an `flagridge-ba <verb>` command).
 //
 // v3 (Task 11/12): a 9th skill, `grill-cr`, sits between `capture-cr` and
 // `shape-requirement` — the relentless product-only interview over a
@@ -25,7 +25,7 @@
 //
 // This suite proves, without duplicating any of cli.ts's own logic:
 //   1. every SKILL.md exists and has valid frontmatter (name + description);
-//   2. **verb-reality:** every `praxis-ba <verb…>` mention inside a SKILL.md's
+//   2. **verb-reality:** every `flagridge-ba <verb…>` mention inside a SKILL.md's
 //      code spans names a verb cli.ts's own dispatch switch actually
 //      recognizes. The authoritative verb table is EXTRACTED from cli.ts's
 //      source text (never hand-duplicated) so this suite can't silently
@@ -156,7 +156,7 @@ const twoWordCommands = extractTwoWordCommands(cliSrc)
 // ==========================================================================
 // SKILL.md verb-mention extraction — scoped to CODE SPANS only (fenced
 // ``` blocks and inline `…` spans), each scanned independently so an
-// `praxis-ba` mention in one span can never bleed into an unrelated span
+// `flagridge-ba` mention in one span can never bleed into an unrelated span
 // (whitespace in the regex would otherwise happily match across a naive
 // newline-joined concatenation of spans).
 // ==========================================================================
@@ -172,12 +172,12 @@ function extractCodeSpans(md: string): string[] {
   return spans
 }
 
-/** Every `praxis-ba <verb>` (one word, or two if the first word is a
+/** Every `flagridge-ba <verb>` (one word, or two if the first word is a
  * `TWO_WORD_COMMANDS` member and a second lowercase/hyphen token follows)
  * mentioned across `md`'s code spans. */
 function extractCliVerbMentions(md: string): string[] {
   const mentions: string[] = []
-  const re = /\bpraxis-ba\s+([a-z][a-z-]*)(?:\s+([a-z][a-z-]*))?/g
+  const re = /\bflagridge-ba\s+([a-z][a-z-]*)(?:\s+([a-z][a-z-]*))?/g
   for (const span of extractCodeSpans(md)) {
     re.lastIndex = 0
     let m: RegExpExecArray | null
@@ -240,7 +240,7 @@ describe('cli.ts verb extraction — sanity (the extraction itself must be sound
   })
 })
 
-describe('the 9 SKILL.md files — .claude/plugins/praxis-ba/skills/*/SKILL.md', () => {
+describe('the 9 SKILL.md files — .claude/plugins/flagridge-ba/skills/*/SKILL.md', () => {
   // Completeness guard: every it.each in this file iterates SKILL_NAMES, a
   // hand-maintained array — without this check, a 10th skill added on disk
   // but never registered here would silently escape EVERY suite below (the
@@ -278,20 +278,20 @@ describe('the 9 SKILL.md files — .claude/plugins/praxis-ba/skills/*/SKILL.md',
 describe('ba-init skill', () => {
   it('carries the hosted-policy runtime line and previews before writing', () => {
     const text = readSkill('ba-init')
-    expect(text).toContain('If `praxis_doctor` is not available: stop with `PRAXIS_RUNTIME_UNAVAILABLE`.')
+    expect(text).toContain('If `flagridge_doctor` is not available: stop with `FLAGRIDGE_RUNTIME_UNAVAILABLE`.')
     expect(text).toMatch(/init --repo \. --dry-run/)
-    expect(text).toContain('praxis_canon_init')
-    expect(text).toContain('${CLAUDE_PLUGIN_ROOT}/bin/praxis-ba.cjs')
+    expect(text).toContain('flagridge_canon_init')
+    expect(text).toContain('${CLAUDE_PLUGIN_ROOT}/bin/flagridge-ba.cjs')
   })
   it.each(['ba-scaffold', 'ba-onboard', 'capture-cr', 'confirm-vision'])('%s points at ba-init when .ba/ is absent', (name) => {
     expect(readFileSync(skillPath(name), 'utf8')).toMatch(/ba-init/)
   })
 })
 
-describe('verb-reality — every `praxis-ba <verb>` mention in a SKILL.md is a real cli.ts dispatch verb', () => {
+describe('verb-reality — every `flagridge-ba <verb>` mention in a SKILL.md is a real cli.ts dispatch verb', () => {
   it.each(SKILL_NAMES)('%s/SKILL.md mentions at least one real verb, and only real verbs', (name) => {
     const mentions = extractCliVerbMentions(readSkill(name))
-    expect(mentions.length, `${name}/SKILL.md names no praxis-ba verb at all`).toBeGreaterThan(0)
+    expect(mentions.length, `${name}/SKILL.md names no flagridge-ba verb at all`).toBeGreaterThan(0)
     for (const verb of mentions) {
       expect(dispatchVerbs.has(verb), `${name}/SKILL.md mentions unknown verb '${verb}'`).toBe(true)
     }

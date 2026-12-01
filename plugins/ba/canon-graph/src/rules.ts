@@ -2,7 +2,7 @@
 // Thin loader for markdown rule files under plugins/ba/rules/ (frontmatter:
 // id, roles, stages, severity, overridable). One built-in check is driven
 // by a rule file id so violations report that rule id — full knowledge-slice
-// override semantics live in @praxis/knowledge; this is the BA-local seed.
+// override semantics live in @flagridge/knowledge; this is the BA-local seed.
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'

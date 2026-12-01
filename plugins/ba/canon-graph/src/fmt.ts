@@ -1,7 +1,7 @@
-// ---- fmt.ts: `praxis-ba fmt` — the canonical byte-stable formatter (Task 16,
+// ---- fmt.ts: `flagridge-ba fmt` — the canonical byte-stable formatter (Task 16,
 // the HYBRID write-path's first piece). Under the hybrid decision, the
 // harness SKILLS (Task 18) author md canon by writing files DIRECTLY, then
-// call `praxis-ba fmt` to canonicalize them — like running prettier over the
+// call `flagridge-ba fmt` to canonicalize them — like running prettier over the
 // canon. This module adds NO new serialization logic: `formatText` is
 // exactly `emitPage(type, parsePage(raw, type).frontmatter, parsePage(raw,
 // type).body)`, so every guarantee parse.ts/serialize.ts already give

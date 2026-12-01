@@ -1,6 +1,6 @@
 # Third-party notices
 
-Praxis is licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE). This Praxis plugin build output bundles the third-party packages (and, for BA, the adapted text) listed below, which keep their own licences. Their copyright and licence texts follow unchanged.
+Flagridge is licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE). This Flagridge plugin build output bundles the third-party packages (and, for BA, the adapted text) listed below, which keep their own licences. Their copyright and licence texts follow unchanged.
 
 ---
 
@@ -268,7 +268,7 @@ THE SOFTWARE.
 
 ## Adapted text: the `grill-me` skill of mattpocock/skills
 
-The opening paragraph of `skills/grill-cr/SKILL.md` (the BA change-request interview) is adapted from the `grill-me` skill in https://github.com/mattpocock/skills, which is licensed under the MIT License. The adaptation is not original Praxis text and is not offered under Apache-2.0 as such; the rest of that skill file is Praxis's own. The upstream licence follows unchanged.
+The opening paragraph of `skills/grill-cr/SKILL.md` (the BA change-request interview) is adapted from the `grill-me` skill in https://github.com/mattpocock/skills, which is licensed under the MIT License. The adaptation is not original Flagridge text and is not offered under Apache-2.0 as such; the rest of that skill file is Flagridge's own. The upstream licence follows unchanged.
 
 ```text
 MIT License

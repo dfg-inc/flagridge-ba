@@ -12,15 +12,15 @@ A deterministic read-only rollup — no agent judgment, no canon writes. Use it 
 Three read-only CLI calls, nothing else:
 
 ```
-praxis-ba status --repo <canon-dir>
-praxis-ba validate --repo <canon-dir>
-praxis-ba render --repo <canon-dir> --what rtm
+flagridge-ba status --repo <canon-dir>
+flagridge-ba validate --repo <canon-dir>
+flagridge-ba render --repo <canon-dir> --what rtm
 ```
 
-- `praxis-ba status` — counts by status for epics/FRs/NFRs/BRs/CRs/WPs/bugs/goals, plus **structured missing items** (`missing:requirement-without-ac`, `missing:requirement-unverifiable-ac`, `missing:requirement-not-linked-to-wp`, `missing:requirement-without-goal`, `missing:goal-without-requirements`). Advisory exit 2 when any missing list is non-empty. It does **not** report vision confirmation on its own — read `<repo>/vision.md`'s frontmatter directly (`status: draft|confirmed`) alongside it.
-- `praxis-ba goals status` (alias `check-goals`) — requirements without goals and goals with zero requirements.
-- `praxis-ba validate` — schema validity, dangling refs, orphan FRs, duplicate AC ids, the id-max-guard, accept partial-state, orphaned pending markers. Add `--check` for the stronger frontmatter-round-trip + derived-view-idempotency guardrails.
-- `praxis-ba render --what rtm` (or `--what prd` / `--what backlog`; `praxis-ba export` dispatches to the exact same verb under a second name) — the human-readable requirements-traceability matrix / PRD / backlog. Never writes a file itself — the rendered text rides in the check's own `reason` field; pipe it to a file yourself if you want a saved copy.
+- `flagridge-ba status` — counts by status for epics/FRs/NFRs/BRs/CRs/WPs/bugs/goals, plus **structured missing items** (`missing:requirement-without-ac`, `missing:requirement-unverifiable-ac`, `missing:requirement-not-linked-to-wp`, `missing:requirement-without-goal`, `missing:goal-without-requirements`). Advisory exit 2 when any missing list is non-empty. It does **not** report vision confirmation on its own — read `<repo>/vision.md`'s frontmatter directly (`status: draft|confirmed`) alongside it.
+- `flagridge-ba goals status` (alias `check-goals`) — requirements without goals and goals with zero requirements.
+- `flagridge-ba validate` — schema validity, dangling refs, orphan FRs, duplicate AC ids, the id-max-guard, accept partial-state, orphaned pending markers. Add `--check` for the stronger frontmatter-round-trip + derived-view-idempotency guardrails.
+- `flagridge-ba render --what rtm` (or `--what prd` / `--what backlog`; `flagridge-ba export` dispatches to the exact same verb under a second name) — the human-readable requirements-traceability matrix / PRD / backlog. Never writes a file itself — the rendered text rides in the check's own `reason` field; pipe it to a file yourself if you want a saved copy.
 
 ## What to surface
 

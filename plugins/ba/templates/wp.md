@@ -7,7 +7,7 @@ status: draft
 
 <!-- TEMPLATE (Task 17, comment rewrite Task 12): `id` above is a
 FORMAT-VALID SENTINEL (WP-20260101-001) — replace it with the id returned
-by `praxis-ba id next --scope wp --date <YYYYMMDD>` (minted+persisted; the
+by `flagridge-ba id next --scope wp --date <YYYYMMDD>` (minted+persisted; the
 hybrid direct-Write contract, not a `wp author` call — the `YYYYMMDD` is
 only the informational creation date; the id's uniqueness comes from
 `counters.product.wp`, a flat monotonic counter). This file lives at

@@ -10,4 +10,4 @@ overridable: true
 # Requirements link to a product goal
 
 Open FR/NFR/BR pages should cite at least one goal via `goal_ids`. Gaps are
-advisory and listed by `praxis-ba goals status` / rule id `ba-requirement-has-goal`.
+advisory and listed by `flagridge-ba goals status` / rule id `ba-requirement-has-goal`.

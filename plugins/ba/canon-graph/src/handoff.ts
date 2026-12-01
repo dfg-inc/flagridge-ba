@@ -1,6 +1,6 @@
 /**
  * BA → Architect machine handoff (ba.architect.handoff).
- * Shared by praxis-ba `wp approve-plan` and tools/emit-architect-handoff.mjs.
+ * Shared by flagridge-ba `wp approve-plan` and tools/emit-architect-handoff.mjs.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'

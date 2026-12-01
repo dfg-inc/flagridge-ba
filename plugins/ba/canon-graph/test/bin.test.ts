@@ -1,4 +1,4 @@
-// ---- bin.test.ts: the ONE test that actually SPAWNS `bin/praxis-ba.mjs` as a
+// ---- bin.test.ts: the ONE test that actually SPAWNS `bin/flagridge-ba.mjs` as a
 // real subprocess (execFileSync) — every other CLI test (`cli.test.ts`)
 // calls `runCli()` in-process through vitest, which resolves `src/cli.ts`'s
 // `.js` specifiers (`./ac.js`, `./ids.js`, …) down to their `.ts` siblings
@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 const PACKAGE_ROOT = fileURLToPath(new URL('..', import.meta.url))
-const BIN_PATH = join(PACKAGE_ROOT, 'bin', 'praxis-ba.mjs')
+const BIN_PATH = join(PACKAGE_ROOT, 'bin', 'flagridge-ba.mjs')
 const WORKSPACE_ROOT = fileURLToPath(new URL('../../../../', import.meta.url))
 const TSC_CANDIDATES = [
   join(PACKAGE_ROOT, "node_modules", ".bin", "tsc"),
@@ -61,7 +61,7 @@ afterAll(() => {
   if (fixtureDir) rmSync(fixtureDir, { recursive: true, force: true })
 })
 
-describe('bin/praxis-ba.mjs spawned as a real subprocess against a freshly built dist/', () => {
+describe('bin/flagridge-ba.mjs spawned as a real subprocess against a freshly built dist/', () => {
   it('`status --repo <fixture>` exits 0 and prints a real VERIFY-OK Verdict', () => {
     const stdout = execFileSync('node', [BIN_PATH, 'status', '--repo', fixtureDir], { encoding: 'utf8' })
     expect(stdout).toContain('VERIFY-OK')

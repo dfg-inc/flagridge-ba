@@ -9,7 +9,7 @@ This is the canonical form of the "approve WP → plan" human gate (CLAUDE.md: "
 
 ## Preconditions
 
-- The target WP is `status: ready` (set by `praxis-ba wp prepare`) — `wp approve-plan` rejects anything else.
+- The target WP is `status: ready` (set by `flagridge-ba wp prepare`) — `wp approve-plan` rejects anything else.
 - A plan file exists on disk at exactly the canon-relative path `wp/<id>/plan.md` — the same folder the WP's own `wp/<id>/index.md` lives in — `wp approve-plan` rejects any other `--plan` path, or one that doesn't exist.
 
 ## What happens
@@ -18,12 +18,12 @@ This is the canonical form of the "approve WP → plan" human gate (CLAUDE.md: "
 2. **AskUserQuestion**: "Approve this plan (`wp/<id>/plan.md`) for `<wp-id>`, or does it need changes first?" — a human decision only; an agent never self-approves a plan (the same posture as `accept` — machines write VERIFY-OK/FAIL, never the approval itself).
 3. On approval, run machine validation first (hard gate — do not skip; do not substitute manual review):
    ```
-   node ${CLAUDE_PLUGIN_ROOT}/bin/praxis-ba.cjs validate --repo <canon-dir>
+   node ${CLAUDE_PLUGIN_ROOT}/bin/flagridge-ba.cjs validate --repo <canon-dir>
    ```
    Non-zero exit / VERIFY-FAIL → stop; fix findings; do not approve.
 4. Then:
    ```
-   node ${CLAUDE_PLUGIN_ROOT}/bin/praxis-ba.cjs wp approve-plan --repo <canon-dir> --wp <id> --plan wp/<id>/plan.md
+   node ${CLAUDE_PLUGIN_ROOT}/bin/flagridge-ba.cjs wp approve-plan --repo <canon-dir> --wp <id> --plan wp/<id>/plan.md
    ```
    This is the ONLY writer of `status: plan-approved` and the `plan:` frontmatter field.
    The CLI re-validates structurally and refuses approval if validation fails.

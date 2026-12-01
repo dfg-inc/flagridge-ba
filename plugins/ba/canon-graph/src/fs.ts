@@ -22,7 +22,7 @@
 // Installed/generated/internal directories (`.git/`, `node_modules/`, `dist/`,
 // …) are excluded UNCONDITIONALLY inside the recursive walk — a `--repo .`
 // validate must never interpret packaged plugin `SKILL.md` files under
-// `node_modules/@praxis/*` as project canon documents.
+// `node_modules/@flagridge/*` as project canon documents.
 //
 // `.ba/` (the machine ledger/lock/cache) and `baselines/` (frozen
 // snapshots) are excluded UNCONDITIONALLY, regardless of config — never
@@ -181,7 +181,7 @@ function collectFromRoots(repo: string, roots: readonly string[]): string[] {
  * `validate`'s corpus walk and `fmt`'s whole-repo enumeration (both
  * cli.ts), and `loadGraph` (writer.ts) — which the VitePress data loaders
  * (`product/.vitepress/loaders/*.data.ts`) call transitively via
- * `@praxis-ba/canon-graph`.
+ * `@flagridge-ba/canon-graph`.
  *
  * When `<repo>/.ba/config.yaml` exists, scans ONLY its `canon_roots`.
  * Absent config: scans {@link DEFAULT_CANON_ROOTS} (explicit project

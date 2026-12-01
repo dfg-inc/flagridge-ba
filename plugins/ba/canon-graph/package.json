@@ -1,5 +1,5 @@
 {
-  "name": "@praxis/ba-canon-graph",
+  "name": "@flagridge/ba-canon-graph",
   "version": "0.1.0-alpha.49.3",
   "license": "Apache-2.0",
   "private": true,
@@ -17,8 +17,8 @@
     "bin"
   ],
   "bin": {
-    "praxis-ba": "./bin/praxis-ba.mjs",
-    "adlc-ba": "./bin/praxis-ba.mjs"
+    "flagridge-ba": "./bin/flagridge-ba.mjs",
+    "adlc-ba": "./bin/flagridge-ba.mjs"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

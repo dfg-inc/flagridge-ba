@@ -1,15 +1,15 @@
 // ---- plugin.test.ts: structural test for Task 17's static plugin assets —
-// the Claude Code plugin manifest (`.claude/plugins/praxis-ba/.claude-plugin/
-// plugin.json`) + the 8 md templates (`.claude/plugins/praxis-ba/templates/
+// the Claude Code plugin manifest (`.claude/plugins/flagridge-ba/.claude-plugin/
+// plugin.json`) + the 8 md templates (`.claude/plugins/flagridge-ba/templates/
 // *.md`) that Task 18's SKILLS author canon FROM. This suite does not test
 // any new library logic — it proves the checked-in static assets are
 // well-formed against the already-committed library (`parsePage`/
 // `validateFrontmatter`/`parseAcBlock`/`formatText` — Tasks 1-16): the
 // manifest parses and carries the fields the reference manifests (v1
-// praxis-ba + superpowers) both have, each template's frontmatter validates
+// flagridge-ba + superpowers) both have, each template's frontmatter validates
 // for its node type via a format-valid SENTINEL id, the fr template's body
 // has a well-formed `## Acceptance Criteria` block, and every template is
-// byte-canonical (idempotent under `formatText`) so `praxis-ba fmt --check`
+// byte-canonical (idempotent under `formatText`) so `flagridge-ba fmt --check`
 // never flags a freshly-copied template as drifted.
 
 import { readFileSync, existsSync } from 'node:fs'
@@ -45,14 +45,14 @@ const TEMPLATES: ReadonlyArray<{ type: NodeType; file: string }> = [
   { type: 'goal', file: 'goal.md' },
 ]
 
-describe('plugin manifest — .claude/plugins/praxis-ba/.claude-plugin/plugin.json', () => {
+describe('plugin manifest — .claude/plugins/flagridge-ba/.claude-plugin/plugin.json', () => {
   it('exists and parses as JSON', () => {
     expect(existsSync(MANIFEST_PATH)).toBe(true)
     const raw = readFileSync(MANIFEST_PATH, 'utf8')
     expect(() => JSON.parse(raw)).not.toThrow()
   })
 
-  it('carries the fields both reference manifests (v1 praxis-ba + superpowers) have: name, description, version', () => {
+  it('carries the fields both reference manifests (v1 flagridge-ba + superpowers) have: name, description, version', () => {
     const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) as Record<string, unknown>
     expect(typeof manifest.name).toBe('string')
     expect((manifest.name as string).length).toBeGreaterThan(0)
@@ -65,9 +65,9 @@ describe('plugin manifest — .claude/plugins/praxis-ba/.claude-plugin/plugin.js
     )
   })
 
-  it('names the plugin praxis-ba (Phase 1 rename from praxis-ba)', () => {
+  it('names the plugin flagridge-ba (Phase 1 rename from flagridge-ba)', () => {
     const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) as Record<string, unknown>
-    expect(manifest.name).toBe('praxis-ba')
+    expect(manifest.name).toBe('flagridge-ba')
   })
 })
 
@@ -120,21 +120,21 @@ describe('the 9 md templates — plugins/ba/templates/*.md', () => {
 // retired-verb guard — mirrors skills.test.ts's hybrid-enforcement check,
 // scoped to the templates instead of the skills: under the HYBRID contract
 // (owner decision, 2026-07-14) these 5 CREATE verbs are retired in favor of
-// `praxis-ba id next --scope <spec>` + a direct `Write` from the matching
+// `flagridge-ba id next --scope <spec>` + a direct `Write` from the matching
 // template, so no template's own guidance comment may instruct running one
-// of them as an `praxis-ba …` command — a template that drifted back to
-// telling an author to run e.g. `praxis-ba req add` would silently
+// of them as an `flagridge-ba …` command — a template that drifted back to
+// telling an author to run e.g. `flagridge-ba req add` would silently
 // reintroduce the pre-hybrid flow this whole plugin moved away from.
 // ==========================================================================
 
 const RETIRED_VERBS = ['cr capture', 'req add', 'wp author', 'bug capture', 'epic add'] as const
 
 describe('templates never instruct a retired create verb (hybrid contract)', () => {
-  it.each(TEMPLATES)('$file never mentions `praxis-ba <retired-verb>`', ({ file }) => {
+  it.each(TEMPLATES)('$file never mentions `flagridge-ba <retired-verb>`', ({ file }) => {
     const raw = readFileSync(repoRoot(`templates/${file}`), 'utf8')
     for (const retired of RETIRED_VERBS) {
-      const re = new RegExp(`\\bpraxis-ba\\s+${retired.replace(' ', '\\s+')}\\b`)
-      expect(re.test(raw), `${file} instructs running retired verb 'praxis-ba ${retired}'`).toBe(false)
+      const re = new RegExp(`\\bflagridge-ba\\s+${retired.replace(' ', '\\s+')}\\b`)
+      expect(re.test(raw), `${file} instructs running retired verb 'flagridge-ba ${retired}'`).toBe(false)
     }
   })
 })

@@ -26,7 +26,7 @@ export const ENTRY_HEADING = /^### v(\d+) — (\S+) — (\S+)[ \t]*$/gm
  * migrated pre-sentinel (every v3-migrated page — `locateHistorySection`'s
  * "legacy machine shape" branch) is upgraded with it in place the next time
  * it's touched. */
-export const SENTINEL = '<!-- praxis-ba:history -->'
+export const SENTINEL = '<!-- flagridge-ba:history -->'
 
 type HistoryLocation = {
   /** index of the start of the `## History` heading LINE itself (its first `#`) */
@@ -37,7 +37,7 @@ type HistoryLocation = {
   readonly legacy: boolean
 }
 
-const SENTINELED_HISTORY = /^<!-- praxis-ba:history -->\n(## History[ \t]*)$/m
+const SENTINELED_HISTORY = /^<!-- flagridge-ba:history -->\n(## History[ \t]*)$/m
 
 /** Locates the ONE machine-managed `## History` section in `body`, distinct
  * from any coincidental prose heading of the same text (finding #2):

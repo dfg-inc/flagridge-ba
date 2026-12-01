@@ -1,4 +1,4 @@
-# praxis-ba
+# flagridge-ba
 
 The ADLC **Business Analyst** plugin: author and govern a **md-first, git-native requirements canon** with skills + a self-contained validator/CLI.
 
@@ -27,7 +27,7 @@ human the plan — one story per `fr`, rules and NFRs separated, a source for ev
 semantic body discipline: a `[NEEDS CLARIFICATION]` marker left in an active
 requirement, a reference to an NFR id absent from the project catalogue, a tag
 outside the vocabulary, a child ahead of its parent, and broken relative links.
-`shape-requirement` ends by running `ba-lint` (`praxis-ba validate`) before a
+`shape-requirement` ends by running `ba-lint` (`flagridge-ba validate`) before a
 work package is prepared — `prepare-wp`'s own link-integrity gate fails on
 exactly the links they find.
 
@@ -42,18 +42,18 @@ skills, and the engine's write path is untouched. The packaged plugin runtime is
 
 ## Install
 
-From the Praxis Marketplace (Claude Code, Claude Desktop Code, Cowork):
+From the Flagridge Marketplace (Claude Code, Claude Desktop Code, Cowork):
 
 ```
-claude plugin marketplace add dfg-inc/praxis-marketplace
-claude plugin install praxis-ba@praxis
+claude plugin marketplace add dfg-inc/flagridge-marketplace
+claude plugin install flagridge-ba@flagridge
 ```
 
-(install `praxis@praxis` instead for all four roles). In the Claude UI: Customize -> Plugins -> Add marketplace -> `dfg-inc/praxis-marketplace`. The shared Praxis Runtime (one MCP server) comes with it.
+(install `flagridge@flagridge` instead for all four roles). In the Claude UI: Customize -> Plugins -> Add marketplace -> `dfg-inc/flagridge-marketplace`. The shared Flagridge Runtime (one MCP server) comes with it.
 
 **Installing does not need a Jira token or any account.** Local mode (requirements, review, prototype, plan, stories in the repository) works without Jira. Jira is an optional integration that you configure separately, only if you want to read or write Jira; never paste a token into chat.
 
-**Claude Desktop Chat** has no plugin Runtime: install `praxis-runtime.mcpb`, then upload the BA ZIP. The full ZIP carries every skill below plus the self-contained CLI under `tools/`; the light ZIP carries the Jira/local-workflow skills and the requirements-review, prototype, story-plan, stories-review, change-request and resume-work skills (they need only the Runtime tools). Steps that run the CLI (`approve-plan`, `prepare-wp`, `ba-lint`, `accept`, `one-pager`) need a host that can run local commands (Claude Code, Cowork); without one they report that instead of pretending.
+**Claude Desktop Chat** has no plugin Runtime: install `flagridge-runtime.mcpb`, then upload the BA ZIP. The full ZIP carries every skill below plus the self-contained CLI under `tools/`; the light ZIP carries the Jira/local-workflow skills and the requirements-review, prototype, story-plan, stories-review, change-request and resume-work skills (they need only the Runtime tools). Steps that run the CLI (`approve-plan`, `prepare-wp`, `ba-lint`, `accept`, `one-pager`) need a host that can run local commands (Claude Code, Cowork); without one they report that instead of pretending.
 
 ## Skills
 
@@ -67,7 +67,7 @@ claude plugin install praxis-ba@praxis
 | `ba-code-surface-scan` | Internal sub-skill of ba-onboard: lists every backend route and frontend UI action of one code area deterministically, without interpreting meaning. | yes | yes | no |
 | `ba-init` | Create the BA canon of a NEW project: the machine files, folders and a draft vision. | yes | yes | no |
 | `ba-jira-status` | Read-only BA/Jira status for an Epic (canonical stories, superseded, handoff). | yes | yes | yes |
-| `ba-lint` | Use after any write to the canon — runs machine validation via the packaged praxis-ba CLI in the required order. | yes | yes | no |
+| `ba-lint` | Use after any write to the canon — runs machine validation via the packaged flagridge-ba CLI in the required order. | yes | yes | no |
 | `ba-onboard` | Brings an existing codebase onto the BA canon: reverses project context (data model, integrations, RBAC, NFRs, glossary, AS-IS map) from the code, then picks the first... | yes | yes | no |
 | `ba-plan-slice` | The slicing gate inside grill-cr: splits a change request into separate user stories (one per requirement), separates rules and NFRs, and shows the plan to a human bef... | yes | yes | no |
 | `ba-scaffold` | Once per project: lays out the BA documentation layer around the canon (project.md, glossary, inputs, shared, diagrams, meetings, tasks, archive) from templates. | yes | yes | no |
@@ -98,21 +98,21 @@ claude plugin install praxis-ba@praxis
 
 - **`skills/`** — the skills above.
 - **`templates/`** — the 10 page skeletons (vision, fr, nfr, br, cr, wp, bug, epic-index, goal, one-pager) and **`templates/layer/`**, 10 skeletons for the project layer.
-- **`bin/praxis-ba.cjs`** (Marketplace plugin) / **`tools/praxis-ba.cjs`** (full Desktop ZIP) — the self-contained CLI (`@praxis-ba/canon-graph` bundled into one file; no build, no `node_modules`, no Python).
+- **`bin/flagridge-ba.cjs`** (Marketplace plugin) / **`tools/flagridge-ba.cjs`** (full Desktop ZIP) — the self-contained CLI (`@flagridge-ba/canon-graph` bundled into one file; no build, no `node_modules`, no Python).
 
 ## The v3 model in brief
 
-- **CR flow:** capture (`capture-cr`, client's words verbatim, no product judgment yet) → grill (`grill-cr`, a product-only interview, one question at a time with a recommended answer) → **one human gate**: `praxis-ba cr confirm --entry vision|requirement --impacts-file <path>` — confirms both the entry point AND the full impact set (an array of `{amends: <FR/NFR/BR id>}` and/or `{spawns: fr|nfr|br, epic: <E#>}` entries) in a single transactional write.
+- **CR flow:** capture (`capture-cr`, client's words verbatim, no product judgment yet) → grill (`grill-cr`, a product-only interview, one question at a time with a recommended answer) → **one human gate**: `flagridge-ba cr confirm --entry vision|requirement --impacts-file <path>` — confirms both the entry point AND the full impact set (an array of `{amends: <FR/NFR/BR id>}` and/or `{spawns: fr|nfr|br, epic: <E#>}` entries) in a single transactional write.
 - **Shaping executes the confirmed impact set** (`shape-requirement`), one entry at a time:
-  - a `spawns` entry is realized via `praxis-ba cr realize --cr <id> --spawn <E#>:<fr|nfr|br> --id <new-id>` — mints the new requirement and stamps the CR's own record of what it spawned;
-  - an `amends` entry is realized via `praxis-ba req edit --req <id> --body-file <path> --cr <cr-id> [--activate]` — this **bumps the target's `version`** and prepends a `### v{N} — {date} — {cr-id}` entry under `## History` (the prior body archived verbatim underneath, heading levels demoted so nested History from an earlier bump never collides). A confirmed `--cr` is required for every bump now — v3 makes the CR citation universal, not just for baselined items.
+  - a `spawns` entry is realized via `flagridge-ba cr realize --cr <id> --spawn <E#>:<fr|nfr|br> --id <new-id>` — mints the new requirement and stamps the CR's own record of what it spawned;
+  - an `amends` entry is realized via `flagridge-ba req edit --req <id> --body-file <path> --cr <cr-id> [--activate]` — this **bumps the target's `version`** and prepends a `### v{N} — {date} — {cr-id}` entry under `## History` (the prior body archived verbatim underneath, heading levels demoted so nested History from an earlier bump never collides). A confirmed `--cr` is required for every bump now — v3 makes the CR citation universal, not just for baselined items.
 - **CRs auto-resolve on full delivery** — during `accept`, a CR with a non-empty `impacts` set resolves once every entry is provably delivered (each `amends` target `baselined` with a `## History` citation back to this CR; each `spawns` target `realized` and itself `baselined`, with `traces_to` citing this CR back). No manual "close the CR" step.
 - **WP = a folder**, not a flat file: `wp/<id>/index.md` (frontmatter + goal) **co-located** with `wp/<id>/plan.md` (the approved plan). A WP carries no FR/NFR/BR scope in frontmatter at all — it lives entirely in the `## Scope` section (`### Change requests` / `### Delivers` / `### Constraints`), plain markdown links (`- [<id>[ vN]](<path>[#anchor])`) that are the **machine-readable refs** `wp prepare`'s link-integrity gate reads and `wp approve-plan`/`accept` re-check. `plan.md` is a canon **attachment**, not a discoverable canon node — excluded from canon-wide scans (see `.ba/config.yaml` below) so it never gets treated as an untyped page.
 - **Dev-harness-agnostic (permanent):** nothing in this plugin's skills or templates may name a specific downstream development harness, workflow-plugin convention, dev-loop file layout, or model vendor. A plan-approved WP folder is the complete handoff — what happens after that is entirely the host repo's own process, described in the host repo's own docs (e.g. its `CLAUDE.md`), never here.
 
 ## The canon
 
-A canon root (created by `praxis-ba init`) is a directory holding `.ba/{config,counters}.yaml`, `vision.md`, `epics/E#-*/`, `br/`, `cr/`, `wp/`, `bugs/`, `baselines/BL-*/`. Requirements are markdown (machine frontmatter + human body); traceability is typed frontmatter refs (`traces_to` / `enforces` / `references_nfr` / `fr_ids`); registers + backlinks + RTM are generated views (e.g. VitePress data loaders in a host repo's own docs site).
+A canon root (created by `flagridge-ba init`) is a directory holding `.ba/{config,counters}.yaml`, `vision.md`, `epics/E#-*/`, `br/`, `cr/`, `wp/`, `bugs/`, `baselines/BL-*/`. Requirements are markdown (machine frontmatter + human body); traceability is typed frontmatter refs (`traces_to` / `enforces` / `references_nfr` / `fr_ids`); registers + backlinks + RTM are generated views (e.g. VitePress data loaders in a host repo's own docs site).
 
 `.ba/config.yaml` declares what counts as canon and how `## Scope` links resolve:
 
@@ -146,32 +146,32 @@ Skills `Write` canon md **directly** (`id next` → author from a template → `
 In an empty project directory (Claude Code or Cowork; the CLI is a local command). The plugin is all you need: no source checkout, no `node_modules`.
 
 ```bash
-node ${CLAUDE_PLUGIN_ROOT}/bin/praxis-ba.cjs init --repo . --dry-run   # preview: lists what would be created, writes nothing
-node ${CLAUDE_PLUGIN_ROOT}/bin/praxis-ba.cjs init --repo . --product "My product" --epic "First epic"
-node ${CLAUDE_PLUGIN_ROOT}/bin/praxis-ba.cjs status --repo .           # VERIFY-OK
+node ${CLAUDE_PLUGIN_ROOT}/bin/flagridge-ba.cjs init --repo . --dry-run   # preview: lists what would be created, writes nothing
+node ${CLAUDE_PLUGIN_ROOT}/bin/flagridge-ba.cjs init --repo . --product "My product" --epic "First epic"
+node ${CLAUDE_PLUGIN_ROOT}/bin/flagridge-ba.cjs status --repo .           # VERIFY-OK
 ```
 
-(In the full Desktop ZIP the CLI is `tools/praxis-ba.cjs`.) `init` creates `.ba/config.yaml`, `.ba/counters.yaml`, the folders `epics/ br/ cr/ wp/ bugs/ baselines/`, a **draft** `vision.md`, and, with `--epic`, a first epic. It never overwrites: a second run creates nothing, an invalid existing `.ba/config.yaml` is refused (never repaired), and nothing outside `--repo` is touched. The skill `ba-init` runs it with a preview and asks the user first.
+(In the full Desktop ZIP the CLI is `tools/flagridge-ba.cjs`.) `init` creates `.ba/config.yaml`, `.ba/counters.yaml`, the folders `epics/ br/ cr/ wp/ bugs/ baselines/`, a **draft** `vision.md`, and, with `--epic`, a first epic. It never overwrites: a second run creates nothing, an invalid existing `.ba/config.yaml` is refused (never repaired), and nothing outside `--repo` is touched. The skill `ba-init` runs it with a preview and asks the user first.
 
 Then, in order:
 
-1. `confirm-vision`: write the vision and have a human confirm it (`praxis-ba vision confirm`; only that verb sets `status: confirmed`).
+1. `confirm-vision`: write the vision and have a human confirm it (`flagridge-ba vision confirm`; only that verb sets `status: confirmed`).
 2. `ba-scaffold` (optional): the project documentation layer (project.md, glossary, inputs, shared). `init` does not create it.
 3. `capture-cr`, then `grill-cr`, `shape-requirement`, `prepare-wp`.
 
-Any other canon command in a directory without a canon stops with `no canon here: run praxis-ba init --repo <dir>`.
+Any other canon command in a directory without a canon stops with `no canon here: run flagridge-ba init --repo <dir>`.
 
 ## Rebuilding the bundled CLI (maintainers)
 
-`bin/praxis-ba.cjs` is bundled from this repo's own vendored source at `canon-graph/` (built from budget-scout's `@praxis-ba/canon-graph`; see `canon-graph/README`-level comments in source for provenance) with esbuild, fully in-repo — no external monorepo needed:
+`bin/flagridge-ba.cjs` is bundled from this repo's own vendored source at `canon-graph/` (built from budget-scout's `@flagridge-ba/canon-graph`; see `canon-graph/README`-level comments in source for provenance) with esbuild, fully in-repo — no external monorepo needed:
 
 ```bash
 cd canon-graph && npm install && npm run build   # tsc -> dist/, the bin's own runtime import target
-npx esbuild bin/praxis-ba.mjs --bundle --platform=node --format=cjs --target=node20 \
+npx esbuild bin/flagridge-ba.mjs --bundle --platform=node --format=cjs --target=node20 \
   --banner:js='#!/usr/bin/env node' \
-  --outfile=../praxis-ba/bin/praxis-ba.cjs
+  --outfile=../flagridge-ba/bin/flagridge-ba.cjs
 ```
 
 (CJS format is required — an ESM bundle trips `gray-matter`'s and `yaml`'s dynamic `require`.)
 
-**Note:** `canon-graph/bin/praxis-ba.mjs` uses a top-level `await` (real Node ESM supports this natively — how the file runs directly and how `canon-graph/test/bin.test.ts` spawns it), which esbuild's CJS output format cannot represent directly (CJS modules are synchronous by spec). If a straight `esbuild bin/praxis-ba.mjs ...` run fails with `Top-level await is currently not supported with the "cjs" output format`, bundle from a transient wrapper entry instead — same logic as `praxis-ba.mjs`, with the top-level `await runCli(argv)` rewritten as a `.then()` chain — and delete the wrapper once the bundle is written. Keep `canon-graph/bin/praxis-ba.mjs` itself untouched; only the esbuild entry needs the rewrite. Also: **do not** pass `--banner:js` when the entry file already starts with its own `#!/usr/bin/env node` shebang — esbuild preserves an entry's own shebang automatically, and combining both duplicates the line (a syntax error at runtime — `node` sees two `#!` lines back to back).
+**Note:** `canon-graph/bin/flagridge-ba.mjs` uses a top-level `await` (real Node ESM supports this natively — how the file runs directly and how `canon-graph/test/bin.test.ts` spawns it), which esbuild's CJS output format cannot represent directly (CJS modules are synchronous by spec). If a straight `esbuild bin/flagridge-ba.mjs ...` run fails with `Top-level await is currently not supported with the "cjs" output format`, bundle from a transient wrapper entry instead — same logic as `flagridge-ba.mjs`, with the top-level `await runCli(argv)` rewritten as a `.then()` chain — and delete the wrapper once the bundle is written. Keep `canon-graph/bin/flagridge-ba.mjs` itself untouched; only the esbuild entry needs the rewrite. Also: **do not** pass `--banner:js` when the entry file already starts with its own `#!/usr/bin/env node` shebang — esbuild preserves an entry's own shebang automatically, and combining both duplicates the line (a syntax error at runtime — `node` sees two `#!` lines back to back).

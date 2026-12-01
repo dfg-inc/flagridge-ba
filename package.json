@@ -1,19 +1,19 @@
 {
-  "name": "praxis-ba",
+  "name": "flagridge-ba",
   "private": true,
   "version": "0.1.0-alpha.49.3",
-  "description": "Praxis BA Skills plugin and praxis-ba.zip",
+  "description": "Flagridge BA Skills plugin and flagridge-ba.zip",
   "workspaces": [
     "plugins/*",
     "plugins/ba/canon-graph",
     "tools/scripts"
   ],
   "scripts": {
-    "build": "npm run build -w @praxis/ba --if-present",
+    "build": "npm run build -w @flagridge/ba --if-present",
     "test": "npm run test --workspaces --if-present",
     "plugins:validate": "node tools/scripts/validate-plugins.mjs",
     "pack:zip": "node tools/scripts/pack-claude-plugins.mjs --version 0.1.0-alpha.49.3",
-    "pack:full-zip": "node tools/scripts/pack-claude-plugins.mjs --version 0.1.0-alpha.49.3 --full praxis-ba --out dist/claude-plugins-full/praxis-ba.zip",
+    "pack:full-zip": "node tools/scripts/pack-claude-plugins.mjs --version 0.1.0-alpha.49.3 --full flagridge-ba --out dist/claude-plugins-full/flagridge-ba.zip",
     "check:skill-cli": "node tools/scripts/check-skill-cli.mjs",
     "check:boundaries": "node tools/scripts/check-boundaries.mjs",
     "accept:claude-plugins": "node tools/scripts/claude-plugins-acceptance.mjs",
@@ -32,17 +32,17 @@
   },
   "license": "Apache-2.0",
   "dependencies": {
-    "@praxis/plugin-sdk": "file:vendor/praxis-plugin-sdk-0.1.0-alpha.49.3.tgz",
-    "@praxis/knowledge": "file:vendor/praxis-knowledge-0.1.0-alpha.49.3.tgz",
-    "@praxis/project-config": "file:vendor/praxis-project-config-0.1.0-alpha.49.3.tgz",
-    "@praxis/contracts": "file:vendor/praxis-contracts-0.1.0-alpha.49.3.tgz"
+    "@flagridge/plugin-sdk": "file:vendor/flagridge-plugin-sdk-0.1.0-alpha.49.3.tgz",
+    "@flagridge/knowledge": "file:vendor/flagridge-knowledge-0.1.0-alpha.49.3.tgz",
+    "@flagridge/project-config": "file:vendor/flagridge-project-config-0.1.0-alpha.49.3.tgz",
+    "@flagridge/contracts": "file:vendor/flagridge-contracts-0.1.0-alpha.49.3.tgz"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dfg-inc/praxis-ba.git"
+    "url": "git+https://github.com/dfg-inc/flagridge-ba.git"
   },
   "bugs": {
-    "url": "https://github.com/dfg-inc/praxis-ba/issues"
+    "url": "https://github.com/dfg-inc/flagridge-ba/issues"
   },
-  "homepage": "https://github.com/dfg-inc/praxis-ba"
+  "homepage": "https://github.com/dfg-inc/flagridge-ba"
 }

@@ -15,13 +15,13 @@ After intake, once vision is `confirmed` and a document/note resolved into "this
 
 ## Steps (HYBRID: direct Write)
 
-1. `praxis-ba id next --scope cr --repo <canon-dir>` (or `praxis-ba` alias) → next id (e.g. `CR-004`).
+1. `flagridge-ba id next --scope cr --repo <canon-dir>` (or `flagridge-ba` alias) → next id (e.g. `CR-004`).
 2. **Write** `<repo>/cr/<id>.md` from `templates/cr.md`:
    - Replace sentinel `id`.
    - Set `source` (email/ticket/channel) and `captured_at` (ISO date).
    - Put the client's text **only** under `## Verbatim` — no edits, no paraphrase.
    - Leave `## Interpretation` empty (or whitespace only).
-3. `praxis-ba fmt <path> --repo <canon-dir>` then `praxis-ba validate --check --repo <canon-dir>`.
+3. `flagridge-ba fmt <path> --repo <canon-dir>` then `flagridge-ba validate --check --repo <canon-dir>`.
 
 Do **not** run retired `cr capture`.
 

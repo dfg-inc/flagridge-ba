@@ -9,7 +9,7 @@ version: 1
 ---
 
 <!-- TEMPLATE (Task 17): `id`/`epic` above are FORMAT-VALID SENTINELS
-(E1-BR1 / E1) — replace both with the id returned by `praxis-ba id next --scope br:E1` (minted+persisted; the hybrid direct-Write contract, not a `req add` call).
+(E1-BR1 / E1) — replace both with the id returned by `flagridge-ba id next --scope br:E1` (minted+persisted; the hybrid direct-Write contract, not a `req add` call).
 `kind` is `structural` (a constraint on the domain model/architecture) or
 `operative` (a constraint on behavior/process) — pick whichever this rule
 actually is. `enforcement` is `advisory` (should hold, flagged if violated)

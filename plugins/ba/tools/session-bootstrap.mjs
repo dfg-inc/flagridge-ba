@@ -2,7 +2,7 @@
 /**
  * BA session bootstrap (WBS 1.4 / 1.5) — role ba, stage research.
  * Usage: node tools/session-bootstrap.mjs [repo-root]
- * Requires @praxis/plugin-sdk (and deps) built in the workspace.
+ * Requires @flagridge/plugin-sdk (and deps) built in the workspace.
  */
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -11,7 +11,7 @@ import {
   bootstrapSession,
   formatSessionBootstrap,
   parseSessionBootstrapArgs,
-} from '@praxis/plugin-sdk'
+} from '@flagridge/plugin-sdk'
 
 const pluginRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
 const pluginJson = JSON.parse(
@@ -23,7 +23,7 @@ const boot = bootstrapSession({
   repoRoot,
   role: 'ba',
   stage: 'research',
-  pluginName: String(pluginJson.name ?? 'praxis-ba'),
+  pluginName: String(pluginJson.name ?? 'flagridge-ba'),
   pluginVersion: String(pluginJson.version ?? '0.0.0'),
 })
 

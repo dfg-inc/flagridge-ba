@@ -9,27 +9,27 @@ A WP is a folder (`wp/<id>/index.md` — the same shape epics already use), neve
 
 ## What happens — authoring (HYBRID: direct Write, not `wp author`)
 
-`praxis-ba` is this plugin's CLI at `bin/praxis-ba.cjs`. Every `praxis-ba <verb>` below is shorthand for:
+`flagridge-ba` is this plugin's CLI at `bin/flagridge-ba.cjs`. Every `flagridge-ba <verb>` below is shorthand for:
 
 ```
-node ${CLAUDE_PLUGIN_ROOT}/bin/praxis-ba.cjs <verb> …
+node ${CLAUDE_PLUGIN_ROOT}/bin/flagridge-ba.cjs <verb> …
 ```
 
-1. `praxis-ba id next --scope wp --date <YYYYMMDD> --repo <canon-dir>` → mints and persists the next id (e.g. `WP-20260715-004`); `counters.product.wp` advances immediately.
+1. `flagridge-ba id next --scope wp --date <YYYYMMDD> --repo <canon-dir>` → mints and persists the next id (e.g. `WP-20260715-004`); `counters.product.wp` advances immediately.
 2. **Write** `<repo>/wp/<id>/index.md` directly from `${CLAUDE_PLUGIN_ROOT}/templates/wp.md`: replace the sentinel `id`; `role: developer|qa`; `status: draft`; a short goal/intent body, not the full plan; then the `## Scope` section:
    - `### Change requests` — required in practice: the confirmed CR(s) this WP delivers against. The gate below hard-requires every Delivers FR's `traces_to` to include at least one CR from THIS list (an FR tracing only to some CR the WP doesn't scope fails), and every CR listed here to be `confirmed`.
    - `### Delivers` — the real FR ids this WP delivers (every one must already be `status: active` — run `shape-requirement`'s activation step first if any is still `draft`).
    - `### Constraints` — optional: NFR/BR links this WP touches without a Delivers FR already carrying them.
 
    Every Scope link path must be **relative to the WP file** (e.g. `../../epics/E1-x/E1-FR1.md#acceptance-criteria`, `../../cr/CR-001.md`) — never a `canon/` or `link_root/` prefix that duplicates from `wp/<id>/`. A version suffix (`E1-FR1 v2`) is required whenever the target is `baselined`.
-3. `praxis-ba fmt <path> --repo <canon-dir>` then `praxis-ba validate --check --repo <canon-dir>`.
+3. `flagridge-ba fmt <path> --repo <canon-dir>` then `flagridge-ba validate --check --repo <canon-dir>`.
 
 The retired `wp author` verb MUST NOT be run — replaced by the `id next` + `Write` sequence above.
 
 ## The definition-of-ready gate
 
 ```
-node ${CLAUDE_PLUGIN_ROOT}/bin/praxis-ba.cjs wp prepare --repo <canon-dir> --wp <id>
+node ${CLAUDE_PLUGIN_ROOT}/bin/flagridge-ba.cjs wp prepare --repo <canon-dir> --wp <id>
 ```
 
 Blocks unless every check passes:
@@ -46,7 +46,7 @@ On green it flips every `draft`/`active` closure member to `batched` and sets th
 
 If the WP needs to be scrapped after this point (before `accept`):
 ```
-praxis-ba wp abandon --repo <canon-dir> --wp <id>
+flagridge-ba wp abandon --repo <canon-dir> --wp <id>
 ```
 reverts every `batched` member back to `active` and sets this WP `abandoned` — the escape hatch, not part of the normal flow.
 
@@ -57,7 +57,7 @@ Approving a WP's implementation plan is a human-only action (CLAUDE.md: "Human-o
 1. **AskUserQuestion**: "Approve this plan (`wp/<id>/plan.md`) for `<wp-id>`?" — never proceed on silence or an implicit assumption.
 2. On approval:
    ```
-   node ${CLAUDE_PLUGIN_ROOT}/bin/praxis-ba.cjs wp approve-plan --repo <canon-dir> --wp <id> --plan wp/<id>/plan.md
+   node ${CLAUDE_PLUGIN_ROOT}/bin/flagridge-ba.cjs wp approve-plan --repo <canon-dir> --wp <id> --plan wp/<id>/plan.md
    ```
    Requires the WP to be `status: ready` (set by `wp prepare` above) and the plan to exist on disk at exactly that canon-relative path — `--plan` is rejected if it points anywhere else. `wp approve-plan` re-runs `validate` and refuses `plan-approved` on VERIFY-FAIL (never soft-downgrade to manual PASS). Sets `status: plan-approved`, stamps `plan: wp/<id>/plan.md`.
 

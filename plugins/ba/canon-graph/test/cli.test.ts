@@ -1485,7 +1485,7 @@ describe('validate — v3 checks', () => {
 // Reuses the same curated v1 fixture (`test/fixtures/product.snapshot.json`)
 // and corpus-explosion approach migrate.test.ts uses (duplicated here in
 // miniature — migrate.test.ts exports nothing to import), so this proves
-// `praxis-ba migrate` runs the REAL codemod/parity checker end to end through
+// `flagridge-ba migrate` runs the REAL codemod/parity checker end to end through
 // `runCli`, not just that the library functions work in isolation.
 // ==========================================================================
 

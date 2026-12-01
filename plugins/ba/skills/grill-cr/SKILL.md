@@ -5,7 +5,7 @@ description: Relentless product-level interview over a captured CR — one quest
 
 <!-- Attribution: the opening paragraph below is adapted from the `grill-me` skill of
 https://github.com/mattpocock/skills (MIT License, Copyright (c) 2026 Matt Pocock). The upstream
-licence is reproduced in THIRD-PARTY-NOTICES.md. The rest of this skill is Praxis's own. -->
+licence is reproduced in THIRD-PARTY-NOTICES.md. The rest of this skill is Flagridge's own. -->
 
 Interview the client relentlessly about every aspect of this change request
 until we reach a shared understanding. Walk down each branch of the ask,
@@ -29,7 +29,7 @@ Flow:
 1. Read the captured CR (`<repo>/cr/<id>.md`) and the canon it touches.
 2. Grill. As answers land, append them to the CR body as a dated digest
    (`### Grill — YYYY-MM-DD`, question → answer bullets) via Write, then
-   `praxis-ba fmt <file> --repo <repo>`.
+   `flagridge-ba fmt <file> --repo <repo>`.
 3. Draft the candidate impact set: which existing FR/NFR/BR pages this CR
    AMENDS, and which new requirements it SPAWNS (type + epic). Derive it via
    the `ba-plan-slice` skill — the slice-planning gate: it splits the scope
@@ -39,8 +39,8 @@ Flow:
    by-product of how many paragraphs the interview happened to produce.
 4. The human gate (AskUserQuestion): present entry point (vision |
    requirement) + the impact set in one decision. On confirmation run
-   `praxis-ba cr confirm --repo <repo> --cr <id> --entry <level> --impacts-file <tmp.json>`
-   then `praxis-ba validate --check --repo <repo>`.
+   `flagridge-ba cr confirm --repo <repo> --cr <id> --entry <level> --impacts-file <tmp.json>`
+   then `flagridge-ba validate --check --repo <repo>`.
 
 Done when: the CR is `confirmed` with a non-empty, human-confirmed impact
 set (requirement entry) or `entry: vision`, and validate --check is green.

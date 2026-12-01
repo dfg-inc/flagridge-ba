@@ -1,15 +1,15 @@
 {
-  "name": "@praxis/ba",
+  "name": "@flagridge/ba",
   "version": "0.1.0-alpha.49.3",
   "private": true,
-  "description": "praxis-ba Claude Code plugin (migrated from adlc-ba)",
+  "description": "flagridge-ba Claude Code plugin (migrated from adlc-ba)",
   "scripts": {
-    "build": "npm run build -w @praxis/ba-canon-graph",
-    "typecheck": "npm run typecheck -w @praxis/ba-canon-graph",
-    "test": "npm run test -w @praxis/ba-canon-graph"
+    "build": "npm run build -w @flagridge/ba-canon-graph",
+    "typecheck": "npm run typecheck -w @flagridge/ba-canon-graph",
+    "test": "npm run test -w @flagridge/ba-canon-graph"
   },
   "dependencies": {
-    "@praxis/plugin-sdk": "file:../../vendor/praxis-plugin-sdk-0.1.0-alpha.49.3.tgz"
+    "@flagridge/plugin-sdk": "file:../../vendor/flagridge-plugin-sdk-0.1.0-alpha.49.3.tgz"
   },
   "license": "Apache-2.0"
 }

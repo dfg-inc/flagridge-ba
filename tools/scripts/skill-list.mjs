@@ -31,8 +31,8 @@ const zipSkills = (path) => {
   const d = join(dir, "skills");
   return existsSync(d) ? new Set(readdirSync(d)) : new Set();
 };
-const light = zipSkills(join(root, "claude-plugins/praxis-ba.zip"));
-const full = zipSkills(join(root, "dist/claude-plugins-full/praxis-ba.zip"));
+const light = zipSkills(join(root, "claude-plugins/flagridge-ba.zip"));
+const full = zipSkills(join(root, "dist/claude-plugins-full/flagridge-ba.zip"));
 /** English purposes for skills whose own description is not in English (the public docs are English only). */
 const EN = {
   "ba-code-surface-scan": "Internal sub-skill of ba-onboard: lists every backend route and frontend UI action of one code area deterministically, without interpreting meaning.",

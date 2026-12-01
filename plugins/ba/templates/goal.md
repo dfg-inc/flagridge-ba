@@ -9,7 +9,7 @@ status: draft
 the next free G{n} under goals/ (scan existing goals/*.md; there is no
 `id next --scope goal` yet). Linked requirements declare this id in their
 `goal_ids` frontmatter; the requirement list on this page is a derived
-backlink (`praxis-ba goals status` / graph.goalRequirements), never stored here. -->
+backlink (`flagridge-ba goals status` / graph.goalRequirements), never stored here. -->
 
 ## Outcome
 
